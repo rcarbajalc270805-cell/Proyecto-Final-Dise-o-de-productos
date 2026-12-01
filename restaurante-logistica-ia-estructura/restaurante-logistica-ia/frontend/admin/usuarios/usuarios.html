@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Usuarios | Restaurante IA</title>
+
+    <link rel="stylesheet" href="usuarios.css">
+
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <script src="usuarios.js" defer></script>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+
+            <img src="../../assets/img/logo-restaurante.svg"
+                alt="Logo Restaurante IA">
+
+            <h2>SaborStock</h2>
+
+        </div>
+
+
+        <div class="perfil-admin">
+
+            <i class="bi bi-person-circle"></i>
+
+            <div>
+                <strong>Administrador</strong>
+                <span>Panel de control</span>
+            </div>
+
+        </div>
+
+
+        <nav class="menu">
+
+            <a href="../dashboard/dashboard.html">
+                <i class="bi bi-grid-1x2-fill"></i>
+                Dashboard
+            </a>
+
+            <a href="../inventario/inventario.html">
+                <i class="bi bi-box-seam"></i>
+                Inventario
+            </a>
+
+            <a href="../proveedores/proveedores.html">
+                <i class="bi bi-truck"></i>
+                Proveedores
+            </a>
+
+            <a href="../abastecimiento/abastecimiento.html">
+                <i class="bi bi-cart-check"></i>
+                Abastecimiento
+            </a>
+
+            <a href="../reportes/reportes.html">
+                <i class="bi bi-bar-chart"></i>
+                Reportes
+            </a>
+
+            <a href="usuarios.html" class="activo">
+                <i class="bi bi-people"></i>
+                Usuarios
+            </a>
+
+            <a href="../configuracion/configuracion.html">
+                <i class="bi bi-gear"></i>
+                Configuración
+            </a>
+
+            <a href="../prediccion-ia/prediccion-ia.html">
+                <i class="bi bi-robot"></i>
+                Predicción IA
+            </a>
+
+        </nav>
+
+
+        <div class="cerrar-sesion">
+
+            <a href="../login/login.html">
+                <i class="bi bi-box-arrow-left"></i>
+                Cerrar sesión
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- CONTENIDO -->
+    <main class="contenido">
+
+        <!-- TOPBAR -->
+        <header class="topbar">
+
+            <div class="topbar-izquierda">
+
+                <button id="menuToggle"
+                    class="menu-toggle"
+                    aria-label="Abrir menú">
+
+                    <i class="bi bi-list"></i>
+
+                </button>
+
+                <div class="ruta">
+
+                    <span>Administrador</span>
+
+                    <i class="bi bi-chevron-right"></i>
+
+                    <strong>Usuarios</strong>
+
+                </div>
+
+            </div>
+
+
+            <div class="topbar-derecha">
+
+                <button class="notificaciones">
+
+                    <i class="bi bi-bell"></i>
+
+                    <span class="punto"></span>
+
+                </button>
+
+
+                <div class="usuario-top">
+
+                    <i class="bi bi-person-circle"></i>
+
+                    <div>
+                        <strong>Administrador</strong>
+                        <span>Admin</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- PÁGINA -->
+        <div class="pagina">
+
+            <!-- ENCABEZADO -->
+            <section class="encabezado">
+
+                <div>
+
+                    <h1>Gestión de Usuarios</h1>
+
+                    <p>
+                        Administra las cuentas y permisos
+                        de acceso al sistema.
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="btn-nuevo"
+                    id="btnNuevoUsuario">
+
+                    <i class="bi bi-person-plus"></i>
+
+                    Nuevo usuario
+
+                </button>
+
+            </section>
+
+
+            <!-- ESTADÍSTICAS -->
+            <section class="estadisticas">
+
+                <article class="stat-card">
+
+                    <div class="stat-icon verde">
+                        <i class="bi bi-people"></i>
+                    </div>
+
+                    <div>
+                        <p>Total usuarios</p>
+                        <h2 id="totalUsuarios">0</h2>
+                        <span>Registrados</span>
+                    </div>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-icon azul">
+                        <i class="bi bi-person-check"></i>
+                    </div>
+
+                    <div>
+                        <p>Usuarios activos</p>
+                        <h2 id="usuariosActivos">0</h2>
+                        <span>Con acceso</span>
+                    </div>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-icon morado">
+                        <i class="bi bi-shield-check"></i>
+                    </div>
+
+                    <div>
+                        <p>Administradores</p>
+                        <h2 id="totalAdministradores">0</h2>
+                        <span>Control total</span>
+                    </div>
+
+                </article>
+
+
+                <article class="stat-card">
+
+                    <div class="stat-icon rojo">
+                        <i class="bi bi-person-x"></i>
+                    </div>
+
+                    <div>
+                        <p>Inactivos</p>
+                        <h2 id="usuariosInactivos">0</h2>
+                        <span>Sin acceso</span>
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- PANEL -->
+            <section class="panel">
+
+                <div class="panel-header">
+
+                    <div>
+                        <h2>Lista de usuarios</h2>
+
+                        <p>
+                            Usuarios registrados en el sistema.
+                        </p>
+                    </div>
+
+                    <span class="demo">
+                        Datos de demostración
+                    </span>
+
+                </div>
+
+
+                <!-- FILTROS -->
+                <div class="herramientas">
+
+                    <div class="buscador">
+
+                        <i class="bi bi-search"></i>
+
+                        <input
+                            type="search"
+                            id="buscarUsuario"
+                            placeholder="Buscar usuario...">
+
+                    </div>
+
+
+                    <select id="filtroRol">
+
+                        <option value="todos">
+                            Todos los roles
+                        </option>
+
+                        <option value="Administrador">
+                            Administrador
+                        </option>
+
+                        <option value="Almacén">
+                            Almacén
+                        </option>
+
+                        <option value="Empleado">
+                            Empleado
+                        </option>
+
+                    </select>
+
+
+                    <select id="filtroEstado">
+
+                        <option value="todos">
+                            Todos los estados
+                        </option>
+
+                        <option value="Activo">
+                            Activos
+                        </option>
+
+                        <option value="Inactivo">
+                            Inactivos
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- TABLA -->
+                <div class="tabla-contenedor">
+
+                    <table>
+
+                        <thead>
+
+                            <tr>
+                                <th>Usuario</th>
+                                <th>Correo</th>
+                                <th>Rol</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+
+                        </thead>
+
+                        <tbody id="tablaUsuarios">
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <div class="tabla-footer">
+
+                    <p id="contadorUsuarios">
+                        Mostrando 0 usuarios
+                    </p>
+
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- MODAL NUEVO / EDITAR USUARIO -->
+    <div class="modal-overlay" id="modalUsuario">
+
+        <section class="modal">
+
+            <div class="modal-header">
+
+                <div>
+                    <h2 id="tituloModal">
+                        Nuevo usuario
+                    </h2>
+
+                    <p>
+                        Completa la información de la cuenta.
+                    </p>
+                </div>
+
+
+                <button
+                    type="button"
+                    class="btn-cerrar"
+                    id="cerrarModal">
+
+                    <i class="bi bi-x-lg"></i>
+
+                </button>
+
+            </div>
+
+
+            <form id="formUsuario">
+
+                <input
+                    type="hidden"
+                    id="usuarioId">
+
+
+                <div class="form-grid">
+
+                    <div class="campo">
+
+                        <label for="nombre">
+                            Nombre completo *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nombre"
+                            placeholder="Ej. Carlos Mendoza"
+                            required>
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label for="correo">
+                            Correo electrónico *
+                        </label>
+
+                        <input
+                            type="email"
+                            id="correo"
+                            placeholder="usuario@restaurante.com"
+                            required>
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label for="nombreUsuario">
+                            Usuario *
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nombreUsuario"
+                            placeholder="Ej. cmendoza"
+                            required>
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label for="rol">
+                            Rol *
+                        </label>
+
+                        <select id="rol" required>
+
+                            <option value="">
+                                Seleccionar
+                            </option>
+
+                            <option value="Administrador">
+                                Administrador
+                            </option>
+
+                            <option value="Almacén">
+                                Almacén
+                            </option>
+
+                            <option value="Empleado">
+                                Empleado
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label for="password">
+                            Contraseña *
+                        </label>
+
+                        <input
+                            type="password"
+                            id="password"
+                            placeholder="Mínimo 6 caracteres">
+
+                        <small id="ayudaPassword">
+                            Obligatoria para usuarios nuevos.
+                        </small>
+
+                    </div>
+
+
+                    <div class="campo">
+
+                        <label for="estado">
+                            Estado *
+                        </label>
+
+                        <select id="estado">
+
+                            <option value="Activo">
+                                Activo
+                            </option>
+
+                            <option value="Inactivo">
+                                Inactivo
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <p id="mensajeError"
+                    class="mensaje-error">
+                </p>
+
+
+                <div class="modal-acciones">
+
+                    <button
+                        type="button"
+                        class="btn-cancelar"
+                        id="cancelarModal">
+
+                        Cancelar
+
+                    </button>
+
+
+                    <button
+                        type="submit"
+                        class="btn-guardar">
+
+                        <i class="bi bi-check-lg"></i>
+
+                        Guardar usuario
+
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </div>
+
+
+    <div class="toast" id="toast"></div>
+
+    <div class="overlay" id="overlay"></div>
+
+</body>
+
+</html>

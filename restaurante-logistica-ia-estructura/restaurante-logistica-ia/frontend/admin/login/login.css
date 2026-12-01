@@ -1,0 +1,231 @@
+
+/* ESTILOS GENERALES */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+}
+
+/* FONDO DEL RESTAURANTE */
+
+.pagina-login {
+    min-height: 100vh;
+    width: 100%;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 25px;
+
+    background:
+        linear-gradient(
+            rgba(0, 0, 0, 0.32),
+            rgba(0, 0, 0, 0.42)
+        ),
+        url("../../assets/img/login-restaurante.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* TARJETA */
+
+.login-card {
+    width: 100%;
+    max-width: 440px;
+    background: white;
+    border-radius: 12px;
+    padding: 40px 38px 35px;
+    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.30);
+}
+
+/* LOGOTIPO */
+
+.logo img {
+    width: 90px;
+    height: 90px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+.logo {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+.logo h1 {
+    color: #171717;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+.logo h1 span {
+    color: #087b50;
+}
+
+.logo p {
+    color: #555;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* FORMULARIO */
+
+.campo {
+    margin-bottom: 20px;
+}
+
+.campo label {
+    display: block;
+
+    color: #222;
+    font-size: 13px;
+    font-weight: bold;
+
+    margin-bottom: 8px;
+}
+
+.campo input {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    background: #edf5ff;
+    border: 1px solid #c9ddf4;
+    border-radius: 6px;
+    font-size: 14px;
+    outline: none;
+}
+
+.btn-ingresar {
+    width: 100%;
+    height: 48px;
+    background: #078451;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.campo input:focus {
+    border-color: #087b50;
+    background: #fff;
+
+    box-shadow:
+        0 0 0 3px rgba(8, 123, 80, 0.12);
+}
+
+/* CONTRASEÑA */
+
+.password-container {
+    position: relative;
+}
+
+.password-container input {
+    padding-right: 78px;
+}
+
+.mostrar-password {
+    position: absolute;
+    right: 9px;
+    top: 50%;
+
+    transform: translateY(-50%);
+
+    border: none;
+    background: transparent;
+
+    color: #087b50;
+    font-size: 11px;
+
+    cursor: pointer;
+}
+
+/* BOTÓN */
+
+.btn-ingresar {
+    width: 100%;
+    height: 43px;
+
+    background: #078451;
+    color: white;
+
+    border: none;
+    border-radius: 5px;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-ingresar:hover {
+    background: #05683f;
+}
+
+.btn-ingresar:active {
+    transform: scale(0.99);
+}
+
+/* MENSAJES */
+
+.mensaje-error {
+    color: #dc2626;
+    font-size: 12px;
+    text-align: center;
+
+    margin-bottom: 10px;
+}
+
+.mensaje-error:empty {
+    display: none;
+}
+
+/* RECUPERAR CONTRASEÑA */
+
+.recuperar {
+    display: block;
+    text-align: center;
+
+    margin-top: 17px;
+
+    color: #078451;
+    font-size: 11px;
+    font-weight: 600;
+
+    text-decoration: none;
+}
+
+.recuperar:hover {
+    text-decoration: underline;
+}
+
+/* DISEÑO PARA CELULARES */
+
+@media (max-width: 480px) {
+
+    .pagina-login {
+        padding: 16px;
+    }
+
+    .login-card {
+        max-width: 350px;
+        padding: 27px 22px;
+    }
+
+    .logo h1 {
+        font-size: 23px;
+    }
+
+}

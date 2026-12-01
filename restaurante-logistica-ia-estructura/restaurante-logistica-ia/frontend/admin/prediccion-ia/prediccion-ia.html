@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Predicción IA | SaborStock</title>
+
+    <link rel="stylesheet" href="prediccion-ia.css">
+
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="prediccion-ia.js" defer></script>
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-logo">
+            <img src="../../assets/img/logo-restaurante.svg" alt="Logo SaborStock">
+            <h2>SaborStock</h2>
+        </div>
+
+        <div class="perfil-admin">
+            <i class="bi bi-person-circle"></i>
+            <div>
+                <strong>Administrador</strong>
+                <span>Panel de control</span>
+            </div>
+        </div>
+
+        <nav class="menu">
+            <a href="../dashboard/dashboard.html">
+                <i class="bi bi-grid-1x2-fill"></i> Dashboard
+            </a>
+            <a href="../inventario/inventario.html">
+                <i class="bi bi-box-seam"></i> Inventario
+            </a>
+            <a href="../proveedores/proveedores.html">
+                <i class="bi bi-truck"></i> Proveedores
+            </a>
+            <a href="../abastecimiento/abastecimiento.html">
+                <i class="bi bi-cart-check"></i> Abastecimiento
+            </a>
+            <a href="../reportes/reportes.html">
+                <i class="bi bi-bar-chart"></i> Reportes
+            </a>
+            <a href="../usuarios/usuarios.html">
+                <i class="bi bi-people"></i> Usuarios
+            </a>
+            <a href="../configuracion/configuracion.html">
+                <i class="bi bi-gear"></i> Configuración
+            </a>
+            <a href="prediccion-ia.html" class="activo">
+                <i class="bi bi-robot"></i> Predicción IA
+            </a>
+        </nav>
+
+        <div class="cerrar-sesion">
+            <a href="../login/login.html">
+                <i class="bi bi-box-arrow-left"></i> Cerrar sesión
+            </a>
+        </div>
+    </aside>
+
+    <main class="contenido">
+
+        <header class="topbar">
+            <div class="topbar-izquierda">
+                <button id="menuToggle" class="menu-toggle"
+                    aria-label="Abrir menú">
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <div class="ruta">
+                    <span>Administrador</span>
+                    <i class="bi bi-chevron-right"></i>
+                    <strong>Predicción IA</strong>
+                </div>
+            </div>
+
+            <div class="topbar-derecha">
+                <span class="fecha-actual" id="fechaActual"></span>
+                <div class="usuario">
+                    <i class="bi bi-person-circle"></i>
+                    <div>
+                        <strong>Administrador</strong>
+                        <span>Admin</span>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <div class="pagina">
+
+            <section class="encabezado">
+                <div class="titulo-ia">
+                    <div class="icono-ia">
+                        <i class="bi bi-robot"></i>
+                    </div>
+                    <div>
+                        <h1>Agente IA de Inventario</h1>
+                        <p>
+                            Predice la demanda, identifica riesgos y recomienda
+                            cuándo y cuánto abastecer.
+                        </p>
+                    </div>
+                </div>
+
+                <button id="btnAnalizar" class="btn-analizar">
+                    <i class="bi bi-stars"></i>
+                    Ejecutar análisis
+                </button>
+            </section>
+
+            <section class="banner-ia">
+                <div class="banner-icono">
+                    <i class="bi bi-cpu"></i>
+                </div>
+                <div class="banner-texto">
+                    <h2>Agente inteligente de abastecimiento</h2>
+                    <p>
+                        Utiliza promedio móvil y reglas de decisión para
+                        analizar el inventario disponible.
+                    </p>
+                </div>
+                <span class="estado-ia">
+                    <span></span> Agente disponible
+                </span>
+            </section>
+
+            <section class="estadisticas">
+                <article class="stat-card">
+                    <div class="stat-icon verde">
+                        <i class="bi bi-box-seam"></i>
+                    </div>
+                    <div>
+                        <p>Productos analizados</p>
+                        <h2 id="productosAnalizados">0</h2>
+                        <span>Productos revisados</span>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon naranja">
+                        <i class="bi bi-exclamation-triangle"></i>
+                    </div>
+                    <div>
+                        <p>Requieren reposición</p>
+                        <h2 id="requierenReposicion">0</h2>
+                        <span>Según las reglas</span>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon azul">
+                        <i class="bi bi-graph-up-arrow"></i>
+                    </div>
+                    <div>
+                        <p>Demanda estimada</p>
+                        <h2 id="demandaEstimada">0</h2>
+                        <span id="unidadDemanda">Unidades proyectadas</span>
+                    </div>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon morado">
+                        <i class="bi bi-database-check"></i>
+                    </div>
+                    <div>
+                        <p>Datos del análisis</p>
+                        <h2 id="estadoDatos">Demo</h2>
+                        <span id="detalleDatos">Datos de ejemplo</span>
+                    </div>
+                </article>
+            </section>
+
+            <section class="filtros panel">
+                <div class="campo">
+                    <label for="producto">Producto</label>
+                    <select id="producto">
+                        <option value="todos">Todos los productos</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="periodo">Periodo de predicción</label>
+                    <select id="periodo">
+                        <option value="7">Próximos 7 días</option>
+                        <option value="15">Próximos 15 días</option>
+                        <option value="30" selected>Próximos 30 días</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="categoria">Categoría</label>
+                    <select id="categoria">
+                        <option value="todas">Todas las categorías</option>
+                    </select>
+                </div>
+            </section>
+
+            <section class="zona-principal">
+
+                <div class="columna-analisis">
+
+                    <article class="panel grafico-panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2>Predicción de demanda</h2>
+                                <p id="textoPeriodo">
+                                    Demanda estimada para los próximos 30 días.
+                                </p>
+                            </div>
+                            <i class="bi bi-bar-chart-line"></i>
+                        </div>
+
+                        <div class="canvas-container">
+                            <canvas id="graficoPrediccion"></canvas>
+                        </div>
+                    </article>
+
+                    <article class="panel recomendacion-panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2>
+                                    <i class="bi bi-robot"></i>
+                                    Recomendación del agente
+                                </h2>
+                                <p id="fechaAnalisis">Esperando análisis</p>
+                            </div>
+                        </div>
+
+                        <div id="recomendacionIA" class="texto-recomendacion">
+                            <p>
+                                Presiona <strong>Ejecutar análisis</strong>
+                                para revisar el inventario.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="panel tabla-panel">
+                        <div class="panel-header">
+                            <div>
+                                <h2>Productos recomendados para reposición</h2>
+                                <p>
+                                    Las cantidades son sugerencias que debe
+                                    revisar el administrador.
+                                </p>
+                            </div>
+                            <span class="etiqueta-suave">
+                                <i class="bi bi-clipboard-check"></i> Análisis
+                            </span>
+                        </div>
+
+                        <div class="tabla-contenedor">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>Producto</th>
+                                        <th>Stock actual</th>
+                                        <th>Stock mínimo</th>
+                                        <th>Demanda estimada</th>
+                                        <th>Sugerencia</th>
+                                        <th>Prioridad</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="tablaPredicciones">
+                                    <tr>
+                                        <td colspan="6" class="sin-datos">
+                                            Ejecuta el análisis para mostrar
+                                            los resultados.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </article>
+
+                </div>
+
+                <aside class="panel asistente-panel">
+                    <div class="asistente-cabecera">
+                        <div class="robot-grande">
+                            <i class="bi bi-robot"></i>
+                        </div>
+                        <div>
+                            <h2>Asistente IA</h2>
+                            <p>Inventario y abastecimiento</p>
+                            <span class="estado-asistente">
+                                <span></span> Lista para ayudarte
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="aviso-demo">
+                        <i class="bi bi-info-circle"></i>
+                        <span>
+                            Asistente de demostración basada en reglas.
+                            No es un modelo de lenguaje conectado a una API.
+                        </span>
+                    </div>
+
+                    <div id="chatMensajes" class="chat-mensajes"
+                        aria-live="polite">
+                        <div class="mensaje mensaje-bot">
+                            <div class="avatar-chat">
+                                <i class="bi bi-robot"></i>
+                            </div>
+                            <div class="burbuja">
+                                ¡Hola! Soy la asistente de SaborStock.
+                                Ejecuta un análisis y podré explicarte
+                                las recomendaciones del inventario.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="preguntas-rapidas">
+                        <button type="button" data-pregunta="comprar">
+                            ¿Qué debo comprar?
+                        </button>
+                        <button type="button" data-pregunta="riesgo">
+                            ¿Qué está en riesgo?
+                        </button>
+                        <button type="button" data-pregunta="metodo">
+                            ¿Cómo funciona?
+                        </button>
+                        <button type="button" data-pregunta="pruebas">
+                            Ver resultados
+                        </button>
+                    </div>
+
+                    <form id="formChat" class="chat-form">
+                        <label class="solo-lectores" for="entradaChat">
+                            Escribe tu pregunta
+                        </label>
+                        <input id="entradaChat" type="text"
+                            placeholder="Pregunta sobre tu inventario..."
+                            autocomplete="off" maxlength="300">
+                        <button type="submit" aria-label="Enviar pregunta">
+                            <i class="bi bi-send-fill"></i>
+                        </button>
+                    </form>
+                </aside>
+
+            </section>
+
+            <section class="panel pruebas-panel">
+                <div class="panel-header">
+                    <div>
+                        <h2>
+                            <i class="bi bi-clipboard2-pulse"></i>
+                            Pruebas y resultados del agente
+                        </h2>
+                        <p>
+                            Comprueba qué reglas se activaron en el último
+                            análisis.
+                        </p>
+                    </div>
+                    <span class="etiqueta-suave">Pruebas del sistema</span>
+                </div>
+
+                <div id="resumenPruebas" class="resumen-pruebas">
+                    <div class="prueba-vacia">
+                        Ejecuta el análisis para registrar las pruebas.
+                    </div>
+                </div>
+
+                <div class="tabla-contenedor">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Prueba</th>
+                                <th>Resultado</th>
+                                <th>Detalle</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tablaPruebas">
+                            <tr>
+                                <td colspan="3" class="sin-datos">
+                                    Aún no se ejecutaron pruebas.
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <p class="nota-pruebas">
+                    Nota: los resultados de demostración comprueban las reglas
+                    del prototipo; no demuestran por sí solos una mejora real
+                    en costos ni la precisión de un modelo entrenado.
+                </p>
+            </section>
+
+            <section class="metodologia">
+                <div class="metodologia-titulo">
+                    <i class="bi bi-diagram-3"></i>
+                    <div>
+                        <h2>Metodología del agente IA</h2>
+                        <p>
+                            CRISP-DM organiza el desarrollo; el promedio móvil
+                            estima demanda y las reglas generan recomendaciones.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="pasos-metodologia">
+                    <article class="paso">
+                        <span>1</span>
+                        <i class="bi bi-search"></i>
+                        <h3>Comprender</h3>
+                        <p>Identificar faltantes, exceso de stock y necesidades.</p>
+                    </article>
+                    <article class="paso">
+                        <span>2</span>
+                        <i class="bi bi-database"></i>
+                        <h3>Preparar datos</h3>
+                        <p>Revisar stock, consumo, unidades y fechas.</p>
+                    </article>
+                    <article class="paso">
+                        <span>3</span>
+                        <i class="bi bi-graph-up-arrow"></i>
+                        <h3>Predecir</h3>
+                        <p>Calcular demanda con promedio móvil si hay historial.</p>
+                    </article>
+                    <article class="paso">
+                        <span>4</span>
+                        <i class="bi bi-gear"></i>
+                        <h3>Aplicar reglas</h3>
+                        <p>Detectar riesgos y calcular una sugerencia de compra.</p>
+                    </article>
+                    <article class="paso">
+                        <span>5</span>
+                        <i class="bi bi-check2-circle"></i>
+                        <h3>Evaluar</h3>
+                        <p>Comprobar alertas, cálculos y recomendaciones.</p>
+                    </article>
+                    <article class="paso">
+                        <span>6</span>
+                        <i class="bi bi-display"></i>
+                        <h3>Implementar</h3>
+                        <p>Mostrar resultados al administrador en la página web.</p>
+                    </article>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <div class="overlay" id="overlay"></div>
+
+</body>
+</html>

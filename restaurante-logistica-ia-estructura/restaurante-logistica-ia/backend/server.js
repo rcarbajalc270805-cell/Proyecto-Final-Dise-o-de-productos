@@ -1,0 +1,10 @@
+require('dotenv').config();
+const express = require('express');
+const path = require('path');
+const app = express();
+app.use(express.json());
+app.use(express.static(path.join(__dirname, '..', 'frontend')));
+app.get('/api/estado', (req, res) => res.json({ estado: 'ok', mensaje: 'Servidor listo' }));
+app.get('/', (req, res) => res.redirect('/cliente/inicio/index.html'));
+const PORT = process.env.PORT || 3000;
+app.listen(PORT, () => console.log(`Servidor: http://localhost:${PORT}`));

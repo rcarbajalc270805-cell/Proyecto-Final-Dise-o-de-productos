@@ -1,0 +1,519 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Inventario | Restaurante IA</title>
+
+    <link rel="stylesheet" href="inventario.css">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <script src="inventario.js" defer></script>
+</head>
+
+<body>
+
+    <!-- MENÚ LATERAL -->
+
+    <aside class="sidebar" id="sidebar">
+
+        <div class="sidebar-logo">
+            <img
+                src="../../assets/img/logo-restaurante.svg"
+                alt="Logo Restaurante IA"
+            >
+            <h2>SaborStock</h2>
+        </div>
+
+        <div class="perfil-admin">
+            <i class="bi bi-person-circle"></i>
+
+            <div>
+                <strong>Administrador</strong>
+                <span>Panel de control</span>
+            </div>
+        </div>
+
+        <nav class="menu">
+
+            <a href="../dashboard/dashboard.html">
+                <i class="bi bi-grid-1x2-fill"></i>
+                Dashboard
+            </a>
+
+            <a href="inventario.html" class="activo">
+                <i class="bi bi-box-seam"></i>
+                Inventario
+            </a>
+
+            <a href="../proveedores/proveedores.html">
+                <i class="bi bi-truck"></i>
+                Proveedores
+            </a>
+
+            <a href="../abastecimiento/abastecimiento.html">
+                <i class="bi bi-cart-check"></i>
+                Abastecimiento
+            </a>
+
+            <a href="../reportes/reportes.html">
+                <i class="bi bi-bar-chart"></i>
+                Reportes
+            </a>
+
+            <a href="../usuarios/usuarios.html">
+                <i class="bi bi-people"></i>
+                Usuarios
+            </a>
+
+            <a href="../configuracion/configuracion.html">
+                <i class="bi bi-gear"></i>
+                Configuración
+            </a>
+
+            <a href="../prediccion-ia/prediccion-ia.html">
+                <i class="bi bi-robot"></i>
+                Predicción IA
+            </a>
+
+        </nav>
+
+        <div class="cerrar-sesion">
+            <a href="../login/login.html">
+                <i class="bi bi-box-arrow-left"></i>
+                Cerrar sesión
+            </a>
+        </div>
+
+    </aside>
+
+
+    <!-- CONTENIDO PRINCIPAL -->
+
+    <main class="contenido">
+
+        <!-- BARRA SUPERIOR -->
+
+        <header class="topbar">
+
+            <div class="topbar-izquierda">
+
+                <button
+                    id="menuToggle"
+                    class="menu-toggle"
+                    aria-label="Abrir menú"
+                    aria-expanded="false"
+                    aria-controls="sidebar"
+                >
+                    <i class="bi bi-list"></i>
+                </button>
+
+                <div class="ruta">
+                    <span>Administrador</span>
+                    <i class="bi bi-chevron-right"></i>
+                    <strong>Inventario</strong>
+                </div>
+
+            </div>
+
+            <div class="topbar-derecha">
+
+                <button
+                    class="notificaciones"
+                    id="btnNotificaciones"
+                    aria-label="Ver alertas de inventario"
+                >
+                    <i class="bi bi-bell"></i>
+                    <span class="punto"></span>
+                </button>
+
+                <div class="usuario">
+                    <i class="bi bi-person-circle"></i>
+                    <div>
+                        <strong>Administrador</strong>
+                        <span>Admin</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <div class="inventario-contenido">
+
+            <!-- ENCABEZADO -->
+
+            <section class="encabezado">
+
+                <div>
+                    <h1>Gestión de Inventario</h1>
+                    <p>
+                        Controla los insumos, productos y
+                        existencias de tu restaurante.
+                    </p>
+                </div>
+
+                <button
+                    class="btn-nuevo"
+                    id="btnNuevoProducto"
+                >
+                    <i class="bi bi-plus-lg"></i>
+                    Nuevo producto
+                </button>
+
+            </section>
+
+
+            <!-- BANNER -->
+
+            <section class="banner">
+
+                <div class="banner-texto">
+                    <h2>Control inteligente de inventario</h2>
+
+                    <p>
+                        Mantén tus insumos organizados,
+                        identifica productos con stock bajo
+                        y evita el desperdicio.
+                    </p>
+                </div>
+
+            </section>
+
+
+            <!-- TARJETAS DE RESUMEN -->
+
+            <section class="estadisticas">
+
+                <article class="stat-card">
+
+                    <div class="stat-icon verde">
+                        <i class="bi bi-box-seam"></i>
+                    </div>
+
+                    <div>
+                        <p>Total de productos</p>
+                        <h2 id="totalProductos">0</h2>
+                        <span>Registrados</span>
+                    </div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-icon azul">
+                        <i class="bi bi-check-circle"></i>
+                    </div>
+
+                    <div>
+                        <p>Stock normal</p>
+                        <h2 id="stockNormal">0</h2>
+                        <span>Disponibles</span>
+                    </div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-icon naranja">
+                        <i class="bi bi-exclamation-triangle"></i>
+                    </div>
+
+                    <div>
+                        <p>Stock bajo</p>
+                        <h2 id="stockBajo">0</h2>
+                        <span>Requieren atención</span>
+                    </div>
+
+                </article>
+
+                <article class="stat-card">
+
+                    <div class="stat-icon rojo">
+                        <i class="bi bi-x-circle"></i>
+                    </div>
+
+                    <div>
+                        <p>Agotados</p>
+                        <h2 id="agotados">0</h2>
+                        <span>Sin existencias</span>
+                    </div>
+
+                </article>
+
+            </section>
+
+
+            <!-- TABLA DE INVENTARIO -->
+
+            <section class="panel-inventario">
+
+                <div class="panel-encabezado">
+
+                    <div>
+                        <h2>Lista de inventario</h2>
+                        <p>
+                            Administra los insumos del restaurante.
+                        </p>
+                    </div>
+
+                    <span class="etiqueta-demo">
+                        Datos de demostración
+                    </span>
+
+                </div>
+
+
+                <!-- BUSCADOR Y FILTROS -->
+
+                <div class="herramientas">
+
+                    <div class="buscador">
+                        <i class="bi bi-search"></i>
+
+                        <input
+                            type="search"
+                            id="buscarProducto"
+                            placeholder="Buscar producto..."
+                            aria-label="Buscar producto"
+                        >
+                    </div>
+
+                    <select id="filtroCategoria"
+                            aria-label="Filtrar por categoría">
+                        <option value="todos">
+                            Todas las categorías
+                        </option>
+                        <option value="Carnes">Carnes</option>
+                        <option value="Aves">Aves</option>
+                        <option value="Pescados">Pescados</option>
+                        <option value="Verduras">Verduras</option>
+                        <option value="Abarrotes">Abarrotes</option>
+                        <option value="Lácteos">Lácteos</option>
+                        <option value="Otros">Otros</option>
+                    </select>
+
+                    <select id="filtroEstado"
+                            aria-label="Filtrar por estado">
+                        <option value="todos">Todos los estados</option>
+                        <option value="Normal">Normal</option>
+                        <option value="Bajo">Stock bajo</option>
+                        <option value="Agotado">Agotado</option>
+                    </select>
+
+                </div>
+
+
+                <!-- TABLA -->
+
+                <div class="tabla-contenedor">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Producto</th>
+                                <th>Categoría</th>
+                                <th>Stock</th>
+                                <th>Stock mínimo</th>
+                                <th>Unidad</th>
+                                <th>Precio</th>
+                                <th>Estado</th>
+                                <th>Acciones</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tablaInventario">
+                            <!-- Se llena con JavaScript -->
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="tabla-footer">
+                    <p id="contadorResultados">
+                        Mostrando 0 productos
+                    </p>
+                </div>
+
+            </section>
+
+        </div>
+
+    </main>
+
+
+    <!-- MODAL NUEVO / EDITAR PRODUCTO -->
+
+    <div class="modal-overlay" id="modalProducto">
+
+        <section
+            class="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="tituloModal"
+        >
+
+            <div class="modal-header">
+
+                <div>
+                    <h2 id="tituloModal">Nuevo producto</h2>
+                    <p>Completa los datos del insumo.</p>
+                </div>
+
+                <button
+                    id="cerrarModal"
+                    class="btn-cerrar"
+                    aria-label="Cerrar formulario"
+                >
+                    <i class="bi bi-x-lg"></i>
+                </button>
+
+            </div>
+
+            <form id="formProducto">
+
+                <input
+                    type="hidden"
+                    id="productoId"
+                >
+
+                <div class="form-grid">
+
+                    <div class="form-group ancho-completo">
+                        <label for="nombreProducto">
+                            Nombre del producto
+                        </label>
+
+                        <input
+                            type="text"
+                            id="nombreProducto"
+                            placeholder="Ej. Arroz"
+                            maxlength="100"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="categoriaProducto">
+                            Categoría
+                        </label>
+
+                        <select id="categoriaProducto" required>
+                            <option value="">Seleccionar</option>
+                            <option value="Carnes">Carnes</option>
+                            <option value="Aves">Aves</option>
+                            <option value="Pescados">Pescados</option>
+                            <option value="Verduras">Verduras</option>
+                            <option value="Abarrotes">Abarrotes</option>
+                            <option value="Lácteos">Lácteos</option>
+                            <option value="Otros">Otros</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="unidadProducto">
+                            Unidad
+                        </label>
+
+                        <select id="unidadProducto" required>
+                            <option value="kg">Kilogramos</option>
+                            <option value="g">Gramos</option>
+                            <option value="L">Litros</option>
+                            <option value="unidad">Unidades</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="stockProducto">
+                            Stock actual
+                        </label>
+
+                        <input
+                            type="number"
+                            id="stockProducto"
+                            min="0"
+                            step="0.01"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label for="stockMinimoProducto">
+                            Stock mínimo
+                        </label>
+
+                        <input
+                            type="number"
+                            id="stockMinimoProducto"
+                            min="0"
+                            step="0.01"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group ancho-completo">
+                        <label for="precioProducto">
+                            Precio por unidad (S/)
+                        </label>
+
+                        <input
+                            type="number"
+                            id="precioProducto"
+                            min="0"
+                            step="0.01"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+                <div class="modal-acciones">
+
+                    <button
+                        type="button"
+                        class="btn-cancelar"
+                        id="cancelarModal"
+                    >
+                        Cancelar
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="btn-guardar"
+                    >
+                        <i class="bi bi-check-lg"></i>
+                        Guardar producto
+                    </button>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    </div>
+
+
+    <!-- MENSAJE -->
+
+    <div
+        class="toast"
+        id="toast"
+        role="status"
+        aria-live="polite"
+    ></div>
+
+    <!-- FONDO DEL MENÚ MÓVIL -->
+
+    <div class="overlay" id="overlay"></div>
+
+</body>
+</html>

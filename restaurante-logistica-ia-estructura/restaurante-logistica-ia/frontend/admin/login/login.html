@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Login Administrador | Restaurante IA</title>
+
+    <link rel="stylesheet" href="login.css">
+    <script src="login.js" defer></script>
+</head>
+
+<body>
+
+    <main class="pagina-login">
+
+        <div class="login-card">
+
+            <!-- LOGOTIPO -->
+
+            <div class="logo">
+                <img
+                    src="../../assets/img/logo-restaurante.svg"
+                    alt="Logo Restaurante IA"
+                >
+
+                <h1>Sabor<span>Stock</span></h1>
+
+                <p>Restaurante IA</p>
+            </div>
+
+            <!-- FORMULARIO -->
+
+            <form id="loginForm">
+
+                <div class="campo">
+
+                    <label for="usuario">
+                        Usuario
+                    </label>
+
+                    <input
+                        type="text"
+                        id="usuario"
+                        name="usuario"
+                        placeholder="Ingresa tu usuario"
+                        autocomplete="username"
+                        required
+                    >
+
+                </div>
+
+                <div class="campo">
+
+                    <label for="password">
+                        Contraseña
+                    </label>
+
+                    <div class="password-container">
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Ingresa tu contraseña"
+                            autocomplete="current-password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            id="mostrarPassword"
+                            class="mostrar-password"
+                        >
+                            Mostrar
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <p
+                    id="mensajeError"
+                    class="mensaje-error"
+                    role="alert"
+                ></p>
+
+                <button
+                    type="submit"
+                    class="btn-ingresar"
+                >
+                    Iniciar sesión
+                </button>
+
+                <a
+                    href="#"
+                    class="recuperar"
+                    id="recuperarPassword"
+                >
+                    ¿Olvidaste tu contraseña?
+                </a>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</body>
+</html>
